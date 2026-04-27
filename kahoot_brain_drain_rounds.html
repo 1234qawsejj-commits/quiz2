@@ -1,0 +1,399 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{transform:scale(0.8);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes bar{from{width:0}to{width:var(--w)}}
+.wrap{font-family:'Segoe UI',system-ui,sans-serif;min-height:640px;border-radius:18px;overflow:hidden;background:#0f0e17}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:#1a1830}
+.logo{font-size:17px;font-weight:800;color:#fff;letter-spacing:-0.5px}.logo em{color:#ffd166;font-style:normal}
+.round-pills{display:flex;gap:6px}
+.rpill{width:30px;height:8px;border-radius:4px;background:#ffffff22;transition:background .3s}
+.rpill.active{background:#ffd166}
+.rpill.done{background:#06d6a0}
+.body{padding:20px;min-height:560px;display:flex;flex-direction:column}
+.anim{animation:fadeIn .35s ease both}
+
+/* ── START SCREEN ── */
+.start-screen{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
+.start-title{font-size:30px;font-weight:900;color:#fff;line-height:1.2}
+.start-title span{color:#ffd166}
+.start-sub{font-size:13px;color:#ffffff66}
+.round-preview{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin:8px 0}
+.rp-card{border-radius:12px;padding:14px 10px;text-align:center;cursor:default}
+.rp-card.r1{background:#ef476f22;border:1px solid #ef476f55}
+.rp-card.r2{background:#ffd16622;border:1px solid #ffd16655}
+.rp-card.r3{background:#06d6a022;border:1px solid #06d6a055}
+.rp-icon{font-size:26px;margin-bottom:6px}
+.rp-name{font-size:12px;font-weight:700;color:#fff}
+.rp-desc{font-size:10px;color:#ffffff66;margin-top:2px}
+.big-btn{background:linear-gradient(135deg,#ffd166,#ef476f);border:none;border-radius:30px;padding:13px 36px;font-size:16px;font-weight:800;color:#fff;cursor:pointer;transition:transform .15s}
+.big-btn:hover{transform:scale(1.04)}
+
+/* ── ROUND INTRO ── */
+.round-intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.ri-num{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.ri-title{font-size:28px;font-weight:900;color:#fff}
+.ri-icon{font-size:60px;animation:pop .5s ease both}
+.ri-desc{font-size:14px;color:#ffffff88;max-width:320px;line-height:1.5}
+.ri-badge{font-size:11px;padding:4px 14px;border-radius:20px;font-weight:700}
+
+/* ── PROGRESS ── */
+.progress-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.pbar-wrap{flex:1;height:5px;background:#ffffff15;border-radius:3px;overflow:hidden}
+.pbar-fill{height:100%;border-radius:3px;transition:width .4s}
+.ptext{font-size:11px;color:#ffffff55;min-width:40px;text-align:right}
+.score-live{font-size:11px;color:#ffd166;font-weight:700}
+
+/* ── ROUND 1 CLASSIC ── */
+.r1-screen{flex:1;display:flex;flex-direction:column;gap:12px}
+.q-bubble{background:#1a1830;border-radius:14px;padding:18px;border-left:4px solid #ef476f}
+.q-tag{font-size:10px;color:#ef476f;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.q-text{font-size:16px;font-weight:700;color:#fff;line-height:1.45}
+.opts-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:none;border-radius:11px;padding:13px 14px;cursor:pointer;font-size:13px;font-weight:600;color:#fff;text-align:left;display:flex;align-items:flex-start;gap:8px;line-height:1.3;transition:transform .12s,filter .15s;min-height:56px}
+.opt:hover{transform:scale(1.02);filter:brightness(1.1)}
+.opt:active{transform:scale(.97)}
+.opt.oA{background:#ef476f}
+.opt.oB{background:#118ab2}
+.opt.oC{background:#ffd166;color:#1a1a1a}
+.opt.oD{background:#06d6a0;color:#1a1a1a}
+.opt.correct{outline:3px solid #fff;filter:brightness(1.15)}
+.opt.wrong{opacity:.35;filter:grayscale(.8)}
+.opt.reveal{pointer-events:none}
+.opt-letter{width:20px;height:20px;border-radius:50%;background:#ffffff33;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0;margin-top:1px}
+.exp-box{background:#06d6a015;border:1px solid #06d6a044;border-radius:10px;padding:11px 14px;font-size:12px;color:#06d6a0;line-height:1.5;display:none}
+
+/* ── ROUND 2 TRUEFALSE ── */
+.r2-screen{flex:1;display:flex;flex-direction:column;gap:14px}
+.tf-bubble{background:#1a1830;border-radius:14px;padding:22px;border-left:4px solid #ffd166;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.tf-tag{font-size:10px;color:#ffd166;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.tf-text{font-size:17px;font-weight:700;color:#fff;line-height:1.45;max-width:480px}
+.tf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tf-btn{border:none;border-radius:14px;padding:22px;font-size:18px;font-weight:900;cursor:pointer;transition:transform .12s;display:flex;flex-direction:column;align-items:center;gap:6px}
+.tf-btn:hover{transform:scale(1.03)}
+.tf-btn.yes{background:#06d6a0;color:#0a3d2f}
+.tf-btn.no{background:#ef476f;color:#fff}
+.tf-btn.correct{outline:3px solid #fff}
+.tf-btn.wrong{opacity:.3}
+.tf-btn.reveal{pointer-events:none}
+.tf-icon{font-size:32px}
+.tf-label{font-size:14px;font-weight:800}
+
+/* ── ROUND 3 MATCH ── */
+.r3-screen{flex:1;display:flex;flex-direction:column;gap:12px}
+.r3-bubble{background:#1a1830;border-radius:14px;padding:18px;border-left:4px solid #06d6a0}
+.r3-tag{font-size:10px;color:#06d6a0;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.r3-text{font-size:15px;font-weight:700;color:#fff;line-height:1.4}
+.r3-sub{font-size:12px;color:#ffffff55;margin-top:4px}
+.r3-opts{display:flex;flex-direction:column;gap:7px}
+.r3-opt{border:1.5px solid #ffffff15;border-radius:10px;padding:11px 16px;cursor:pointer;font-size:13px;font-weight:600;color:#fff;background:#1a1830;text-align:left;transition:border-color .15s,background .15s;display:flex;align-items:center;gap:10px}
+.r3-opt:hover{border-color:#06d6a0;background:#06d6a010}
+.r3-opt.correct{border-color:#06d6a0;background:#06d6a022;color:#06d6a0}
+.r3-opt.wrong{border-color:#ef476f44;background:#ef476f11;color:#ef476f44}
+.r3-opt.reveal{pointer-events:none}
+.r3-dot{width:8px;height:8px;border-radius:50%;background:#ffffff22;flex-shrink:0}
+.r3-opt.correct .r3-dot{background:#06d6a0}
+.r3-opt.wrong .r3-dot{background:#ef476f44}
+
+/* ── NAV BAR ── */
+.nav-bar{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.score-pill{background:#ffffff10;border:1px solid #ffffff15;color:#ffd166;font-size:12px;font-weight:700;padding:5px 13px;border-radius:20px}
+.next-btn{background:#ffd166;color:#0f0e17;border:none;border-radius:20px;padding:8px 20px;font-size:13px;font-weight:800;cursor:pointer;display:none;transition:transform .12s}
+.next-btn:hover{transform:scale(1.04)}
+
+/* ── END SCREEN ── */
+.end-screen{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+.end-trophy{font-size:56px;animation:pop .6s ease both}
+.end-title{font-size:22px;font-weight:900;color:#fff}
+.end-score{font-size:48px;font-weight:900;color:#ffd166}
+.end-bars{width:100%;display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.end-bar-row{display:flex;align-items:center;gap:8px}
+.end-bar-label{font-size:11px;color:#ffffff66;width:60px;text-align:right}
+.end-bar-bg{flex:1;height:10px;background:#ffffff10;border-radius:5px;overflow:hidden}
+.end-bar-fill{height:100%;border-radius:5px;animation:bar .8s ease both}
+.end-bar-val{font-size:11px;color:#fff;width:24px}
+.end-msg{font-size:14px;color:#ffffff88;max-width:300px;line-height:1.5}
+.restart-btn{background:linear-gradient(135deg,#ffd166,#ef476f);border:none;border-radius:30px;padding:11px 30px;font-size:14px;font-weight:800;color:#fff;cursor:pointer;margin-top:6px}
+</style>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo">Zia<em>t</em>kerlik <em>Quiz</em></div>
+    <div class="round-pills">
+      <div class="rpill" id="rp0"></div>
+      <div class="rpill" id="rp1"></div>
+      <div class="rpill" id="rp2"></div>
+    </div>
+  </div>
+  <div class="body" id="body"></div>
+</div>
+
+<script>
+const Q={
+  r1:[
+    {q:"Зияткерлік миграция дегеніміз не?",opts:["Тауарлардың бір елден екінші елге өтуі","Білімді мамандар мен ғалымдардың бір елден екінші елге қоныс аударуы","Инвестициялардың халықаралық ауысуы","Мәдениет пен өнердің таралу процесі"],a:1,exp:"Зияткерлік миграция — білімді мамандардың, ғалымдардың және дарынды жастардың бір елден екінші елге көшу процесі."},
+    {q:"Зияткерлік миграцияның негізгі экономикалық себебі қайсысы?",opts:["Климаттың өзгеруі","Төмен жалақы және мансаптық өсудің шектеулілігі","Тілдік кедергілер","Туризм мүмкіндіктерінің жоқтығы"],a:1,exp:"Төмен жалақы және шектеулі мансаптық мүмкіндіктер — зияткерлік миграцияның басты экономикалық себептері."},
+    {q:"Сыртқы зияткерлік миграция дегеніміз не?",opts:["Ел ішінде қалаларға көшу","Жұмыс орнын ауыстыру","Басқа мемлекетке толықтай қоныс аудару","Уақытша демалысқа кету"],a:2,exp:"Сыртқы миграция — адамның бір елден мүлдем басқа бір елге қоныс аударуы."},
+    {q:"Ішкі зияткерлік миграцияның негізгі бағыты қандай?",opts:["Ауылдан ауылға","Ірі қалалардан шеткі аймақтарға","Шет мемлекеттерге кету","Ел ішінде ірі экономикалық орталықтарға көшу"],a:3,exp:"Ішкі миграцияда мамандар жақсы мүмкіндік іздеп ел ішіндегі ірі қалаларға ұмтылады."},
+    {q:"Зияткерлік миграция тек жас мамандарға тән бе?",opts:["Иә, тек 18–25 жас аралығындағыларға","Иә, тек студенттерге","Жоқ, кез келген жастағы білікті маманға тән","Тек 40 жастан асқандарға"],a:2,exp:"Зияткерлік миграция кез келген жастағы білімді, білікті мамандарды қамтитын жаһандық процесс."}
+  ],
+  r2:[
+    {q:"Зияткерлік миграция тек теріс зардаптар ғана тигізеді.",a:false,exp:"Жоқ, зияткерлік миграцияның оң жақтары да бар: ғылыми байланыстарды күшейтеді, идеялар алмасуын жеделдетеді."},
+    {q:"Уақытша миграция — адамның біржола шет елде қалуы.",a:false,exp:"Уақытша миграция оқу немесе тәжірибе алу мақсатында жасалады, адам кейін еліне оралуы мүмкін."},
+    {q:"Білікті мамандардың кетуі ел ішінде кадр тапшылығын тудырады.",a:true,exp:"Дұрыс! Мамандардың кетуі елде маман жетіспеушілігін туғызып, ғылым мен экономиканы тежейді."},
+    {q:"Қазақстан мемлекеті зияткерлік миграцияны тежеу үшін ешқандай шара қолданбайды.",a:false,exp:"Керісінше, мемлекет гранттар мен бағдарламалар арқылы жастарды елге оралуға ынталандырады."},
+    {q:"Шетелде тәжірибе жинаған маманның елге оралуы «brain gain» деп аталады.",a:true,exp:"Дұрыс! «Brain gain» — шетелдегі тәжірибені алып, еліне оралған маманның елге пайда әкелуі."}
+  ],
+  r3:[
+    {q:"IT-мамандар жаппай кетсе, ең алдымен зардап шегетін сала?",opts:["Ауыл шаруашылығы","Туризм","Цифрлық экономика мен технологиялар","Металлургия"],a:2,exp:"IT-мамандардың кетуі цифрлық экономика, стартаптар мен инновацияларға тікелей соққы береді."},
+    {q:"Зияткерлік миграцияны толық жою мүмкін бе?",opts:["Иә, шекараны жауып тастаса","Иә, интернетті өшірсе","Жоқ, бұл жаһандану мен адам еркіндігімен байланысты табиғи құбылыс","Иә, барлық ЖОО-ны жапса"],a:2,exp:"Зияткерлік миграция — жаһандану мен адам бостандығымен тікелей байланысты. Тек ынталандыру арқылы реттеуге болады."},
+    {q:"Зияткерлік миграция мен экономикалық миграцияның айырмашылығы?",opts:["Айырмашылық жоқ","Зияткерлік миграцияда адам кәсіби білімі мен дарыны үшін ізделеді","Экономикалық миграция тек заңсыз болады","Зияткерлік миграция тек Азияда кездеседі"],a:1,exp:"Зияткерлік миграцияда адам кәсіби білімі, дарыны немесе ғылыми потенциалы үшін жоғары бағаланады."},
+    {q:"Зияткерлік миграция қандай ғылыми салаға тікелей әсер етеді?",opts:["Тек ауыл шаруашылығына","Тек өнеркәсіпке","Тек туризмге","Ғылым, технологиялар мен инновацияға"],a:3,exp:"Білікті ғалымдар мен инженерлердің кетуі ғылым мен технологияның дамуын баяулатады."},
+    {q:"Зияткерлік миграцияның елге оң беретін пайдасының мысалы?",opts:["Жергілікті жұмыссыздықты арттырады","Тіл байлығын жоғалтады","Елдер арасындағы ғылыми байланыстарды күшейтеді","Экономиканы тез құлдыратады"],a:2,exp:"Зияткерлік миграция елдер арасында ғылыми байланыстарды, идеялар алмасуын және технологиялар дамуын күшейтеді."}
+  ]
+};
+
+const ROUNDS=[
+  {id:1,name:"Классикалық раунд",icon:"⚡",desc:"Төрт жауаптың ішінен дұрысын таңда",color:"#ef476f",badge:"Жылдамдық"},
+  {id:2,name:"Рас / Жалған раунд",icon:"🎯",desc:"Пікірдің рас немесе жалған екенін ажырат",color:"#ffd166",badge:"Логика"},
+  {id:3,name:"Сарапшы раунды",icon:"🔥",desc:"Тек білімді дәлелдей алатындарға арналған",color:"#06d6a0",badge:"Финал"}
+];
+
+let state={phase:'start',round:0,qi:0,score:0,r1s:0,r2s:0,r3s:0,ans:false};
+
+function updatePills(){
+  for(let i=0;i<3;i++){
+    const el=document.getElementById('rp'+i);
+    el.className='rpill';
+    if(i<state.round)el.classList.add('done');
+    else if(i===state.round&&state.phase!=='start'&&state.phase!=='end')el.classList.add('active');
+  }
+}
+
+function render(){
+  updatePills();
+  const b=document.getElementById('body');
+  b.className='body anim';
+  void b.offsetWidth;
+
+  if(state.phase==='start'){renderStart(b);return;}
+  if(state.phase==='intro'){renderIntro(b);return;}
+  if(state.phase==='q'){
+    if(state.round===0)renderR1(b);
+    else if(state.round===1)renderR2(b);
+    else renderR3(b);
+    return;
+  }
+  if(state.phase==='end'){renderEnd(b);return;}
+}
+
+function renderStart(b){
+  b.innerHTML=`<div class="start-screen">
+    <div style="font-size:42px">🧠</div>
+    <div class="start-title">Зияткерлік<br><span>Миграция</span> Квизі</div>
+    <div class="start-sub">AITU College · 3 раунд · 15 сұрақ</div>
+    <div class="round-preview">
+      ${ROUNDS.map((r,i)=>`<div class="rp-card r${i+1}">
+        <div class="rp-icon">${r.icon}</div>
+        <div class="rp-name">${r.name}</div>
+        <div class="rp-desc">${r.badge}</div>
+      </div>`).join('')}
+    </div>
+    <button class="big-btn" onclick="goIntro()">Бастау →</button>
+  </div>`;
+}
+
+function goIntro(){state.phase='intro';render();}
+
+function renderIntro(b){
+  const r=ROUNDS[state.round];
+  const colors=['#ef476f22','#ffd16622','#06d6a022'];
+  const bcolors=['#ef476f','#ffd166','#06d6a0'];
+  b.innerHTML=`<div class="round-intro">
+    <div class="ri-num" style="color:${bcolors[state.round]}">${state.round+1} / 3 РАУНД</div>
+    <div class="ri-icon">${r.icon}</div>
+    <div class="ri-title" style="color:${bcolors[state.round]}">${r.name}</div>
+    <div class="ri-desc">${r.desc} · <strong style="color:#fff">5 сұрақ</strong></div>
+    <div class="ri-badge" style="background:${colors[state.round]};color:${bcolors[state.round]};border:1px solid ${bcolors[state.round]}44">${r.badge} сынағы</div>
+    <button class="big-btn" style="margin-top:8px" onclick="startRound()">Дайынмын →</button>
+  </div>`;
+}
+
+function startRound(){state.phase='q';state.qi=0;state.ans=false;render();}
+
+function pct(){return Math.round(((state.round*5+state.qi)/(15))*100);}
+
+function renderR1(b){
+  const q=Q.r1[state.qi];
+  const cols=['oA','oB','oC','oD'];
+  const letters=['А','Б','В','Г'];
+  b.innerHTML=`
+  <div class="r1-screen">
+    <div class="progress-row">
+      <div class="pbar-wrap"><div class="pbar-fill" style="width:${pct()}%;background:#ef476f"></div></div>
+      <span class="ptext">${state.round*5+state.qi+1}/15</span>
+      <span class="score-live">★ ${state.score}</span>
+    </div>
+    <div class="q-bubble">
+      <div class="q-tag">⚡ Раунд 1 · Сұрақ ${state.qi+1}</div>
+      <div class="q-text">${q.q}</div>
+    </div>
+    <div class="opts-grid" id="opts">
+      ${q.opts.map((o,i)=>`<button class="opt ${cols[i]}" onclick="pickR1(${i})">
+        <span class="opt-letter">${letters[i]}</span>${o}
+      </button>`).join('')}
+    </div>
+    <div class="exp-box" id="exp">${q.exp}</div>
+    <div class="nav-bar">
+      <div class="score-pill">Ұпай: ${state.score}</div>
+      <button class="next-btn" id="nb" onclick="advanceQ()">Келесі →</button>
+    </div>
+  </div>`;
+}
+
+function pickR1(i){
+  if(state.ans)return;state.ans=true;
+  const q=Q.r1[state.qi];
+  document.querySelectorAll('.opt').forEach((o,j)=>{
+    o.classList.add('reveal');
+    if(j===q.a)o.classList.add('correct');
+    else if(j===i)o.classList.add('wrong');
+  });
+  if(i===q.a){state.score++;state.r1s++;}
+  document.getElementById('exp').style.display='block';
+  document.getElementById('nb').style.display='inline-block';
+}
+
+function renderR2(b){
+  const q=Q.r2[state.qi];
+  b.innerHTML=`
+  <div class="r2-screen">
+    <div class="progress-row">
+      <div class="pbar-wrap"><div class="pbar-fill" style="width:${pct()}%;background:#ffd166"></div></div>
+      <span class="ptext">${state.round*5+state.qi+1}/15</span>
+      <span class="score-live">★ ${state.score}</span>
+    </div>
+    <div class="tf-bubble">
+      <div class="tf-tag">🎯 Раунд 2 · Рас немесе Жалған</div>
+      <div class="tf-text">${q.q}</div>
+    </div>
+    <div class="tf-row" id="tfrow">
+      <button class="tf-btn yes" onclick="pickR2(true)">
+        <span class="tf-icon">✓</span>
+        <span class="tf-label">РАС</span>
+      </button>
+      <button class="tf-btn no" onclick="pickR2(false)">
+        <span class="tf-icon">✗</span>
+        <span class="tf-label">ЖАЛҒАН</span>
+      </button>
+    </div>
+    <div class="exp-box" id="exp">${q.exp}</div>
+    <div class="nav-bar">
+      <div class="score-pill">Ұпай: ${state.score}</div>
+      <button class="next-btn" id="nb" onclick="advanceQ()">Келесі →</button>
+    </div>
+  </div>`;
+}
+
+function pickR2(val){
+  if(state.ans)return;state.ans=true;
+  const q=Q.r2[state.qi];
+  document.querySelectorAll('.tf-btn').forEach(b=>{b.classList.add('reveal');});
+  const btns=document.querySelectorAll('.tf-btn');
+  const trueBtn=btns[0],falseBtn=btns[1];
+  if(q.a===true)trueBtn.classList.add('correct');
+  else falseBtn.classList.add('correct');
+  if(val!==q.a)(val?trueBtn:falseBtn).classList.add('wrong');
+  if(val===q.a){state.score++;state.r2s++;}
+  document.getElementById('exp').style.display='block';
+  document.getElementById('nb').style.display='inline-block';
+}
+
+function renderR3(b){
+  const q=Q.r3[state.qi];
+  b.innerHTML=`
+  <div class="r3-screen">
+    <div class="progress-row">
+      <div class="pbar-wrap"><div class="pbar-fill" style="width:${pct()}%;background:#06d6a0"></div></div>
+      <span class="ptext">${state.round*5+state.qi+1}/15</span>
+      <span class="score-live">★ ${state.score}</span>
+    </div>
+    <div class="r3-bubble">
+      <div class="r3-tag">🔥 Раунд 3 · Сарапшы сынағы</div>
+      <div class="r3-text">${q.q}</div>
+      <div class="r3-sub">Дұрыс жауапты мұқият таңда</div>
+    </div>
+    <div class="r3-opts" id="r3opts">
+      ${q.opts.map((o,i)=>`<button class="r3-opt" onclick="pickR3(${i})">
+        <span class="r3-dot"></span>${o}
+      </button>`).join('')}
+    </div>
+    <div class="exp-box" id="exp">${q.exp}</div>
+    <div class="nav-bar">
+      <div class="score-pill">Ұпай: ${state.score}</div>
+      <button class="next-btn" id="nb" onclick="advanceQ()">${state.qi===4?'Нәтиже 🏆':'Келесі →'}</button>
+    </div>
+  </div>`;
+}
+
+function pickR3(i){
+  if(state.ans)return;state.ans=true;
+  const q=Q.r3[state.qi];
+  document.querySelectorAll('.r3-opt').forEach((o,j)=>{
+    o.classList.add('reveal');
+    if(j===q.a)o.classList.add('correct');
+    else if(j===i)o.classList.add('wrong');
+  });
+  if(i===q.a){state.score++;state.r3s++;}
+  document.getElementById('exp').style.display='block';
+  document.getElementById('nb').style.display='inline-block';
+}
+
+function advanceQ(){
+  state.qi++;state.ans=false;
+  if(state.qi>=5){
+    state.round++;
+    if(state.round>=3){state.phase='end';render();}
+    else{state.phase='intro';render();}
+  }else{render();}
+}
+
+function goIntro(){state.phase='intro';render();}
+
+function renderEnd(b){
+  const pct2=Math.round((state.score/15)*100);
+  const stars=pct2>=80?'★★★':pct2>=60?'★★☆':'★☆☆';
+  const msg=pct2>=80?'Сіз зияткерлік миграция сарапшысысыз!':pct2>=60?'Жақсы нәтиже, білімді нығайтуды жалғастыр!':'Тақырыпты тағы бір рет қарап шық!';
+  b.innerHTML=`<div class="end-screen">
+    <div class="end-trophy">${pct2>=80?'🏆':pct2>=60?'🥈':'📚'}</div>
+    <div class="end-title">${stars}</div>
+    <div class="end-score">${state.score}<span style="font-size:20px;color:#ffffff55">/15</span></div>
+    <div style="font-size:12px;color:#ffffff44;margin-top:-6px">${pct2}% дұрыс жауап</div>
+    <div class="end-bars">
+      <div class="end-bar-row">
+        <span class="end-bar-label" style="color:#ef476f">⚡ Раунд 1</span>
+        <div class="end-bar-bg"><div class="end-bar-fill" style="--w:${Math.round(state.r1s/5*100)}%;width:${Math.round(state.r1s/5*100)}%;background:#ef476f"></div></div>
+        <span class="end-bar-val">${state.r1s}/5</span>
+      </div>
+      <div class="end-bar-row">
+        <span class="end-bar-label" style="color:#ffd166">🎯 Раунд 2</span>
+        <div class="end-bar-bg"><div class="end-bar-fill" style="--w:${Math.round(state.r2s/5*100)}%;width:${Math.round(state.r2s/5*100)}%;background:#ffd166"></div></div>
+        <span class="end-bar-val">${state.r2s}/5</span>
+      </div>
+      <div class="end-bar-row">
+        <span class="end-bar-label" style="color:#06d6a0">🔥 Раунд 3</span>
+        <div class="end-bar-bg"><div class="end-bar-fill" style="--w:${Math.round(state.r3s/5*100)}%;width:${Math.round(state.r3s/5*100)}%;background:#06d6a0"></div></div>
+        <span class="end-bar-val">${state.r3s}/5</span>
+      </div>
+    </div>
+    <div class="end-msg">${msg}</div>
+    <button class="restart-btn" onclick="state={phase:'start',round:0,qi:0,score:0,r1s:0,r2s:0,r3s:0,ans:false};render()">Қайта ойнау ↺</button>
+  </div>`;
+}
+
+render();
+</script>
